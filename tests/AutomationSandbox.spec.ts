@@ -1,4 +1,5 @@
 import { test, Browser, Page, expect } from "@playwright/test";
+import { SandboxPage } from "./Pages/SandboxPage";
 
 (async () => {
     let browser: Browser;
@@ -45,8 +46,12 @@ import { test, Browser, Page, expect } from "@playwright/test";
                 await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
             })
             await test.step('seleccionando y validando checkboxes', async () => {
-                await page.getByRole('checkbox', { name: 'Pasta 🍝' }).check();
-                await expect(page.getByRole('checkbox', { name: 'Pasta 🍝' }), 'El checkbox no esta seleccionado').toBeChecked();
+                
+                const sandbox = new SandboxPage(page);
+
+                // await page.getByRole('checkbox', { name: 'Pasta 🍝' }).check();
+                await sandbox.chechPasta();
+                await expect(sandbox.pastaCheckbox, 'El checkbox no esta seleccionado').toBeChecked();
             })
             await test.step('Deselccionando y validando un checkbox', async () => {
                 await page.getByRole('checkbox', { name: 'Pasta 🍝' }).uncheck();
